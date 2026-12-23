@@ -33,7 +33,7 @@ pipeline {
 
         stage('Update Kubernetes Deployment') {
             steps {
-                sh 'kubectl set image deployment/$DEPLOYMENT_NAME site-app=$DOCKERHUB_USER/$IMAGE_NAME:$BUILD_NUMBER'
+                sh 'kubectl set image deployment/$DEPLOYMENT_NAME site-under-construction=$DOCKERHUB_USER/$IMAGE_NAME:$BUILD_NUMBER'
                 sh 'kubectl rollout status deployment/$DEPLOYMENT_NAME'
             }
         }
